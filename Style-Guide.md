@@ -72,4 +72,11 @@ Detailed discussion or bullet list.
 ## Additional checks for Pull Requests
 
 * Each pull request must increase (or at least not decrease) the code coverage measurement.
-* Each pull request must pass a valgrind build, a Toss2 build and a CrayPE build.  Who ever is reviewing the PR must complete these checks are report the results.
+* Each pull request must pass a valgrind build, a Toss2 build and a CrayPE build.  Who ever is reviewing the PR must complete these checks are report the results. For example:
+
+```
+ml-fey% $HOME/draco/regression/regression-master.sh -d Experimental -b Release -p draco -f pr42 &> $HOME/logs/pr42.log &
+tt-fey% $HOME/draco/regression/regression-master.sh -d Experimental -b Release -p draco -f pr42 &> $HOME/logs/pr42.log &
+```
+
+where `42` should be replaced by the actual pull request identifier. Results will appear on [CDash](https://rtt.lanl.gov/cdash/index.php?project=Draco).
