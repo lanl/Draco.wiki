@@ -68,6 +68,7 @@ Detailed discussion or bullet list.
 ## Automatic formatting tests
 
 * git-clang-format is used to enforce some basic formatting rules.  Each pull request must satisfy this check.  Only lines of code modifed by the PR are checked.
+* If git-clang-format is available on your machine (e.g. ccs-net machines), you can run `regression\check_style.sh -d` to see if your local changes meet the formatting requirements.
 
 ## Additional checks for Pull Requests
 
