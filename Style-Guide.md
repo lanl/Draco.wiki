@@ -76,10 +76,10 @@ Detailed discussion or bullet list.
 * Each pull request must pass a valgrind build, a Toss2 build and a CrayPE build.  Who ever is reviewing the PR must complete these checks are report the results. For example:
 
 ```
-ml-fey% $HOME/draco/regression/regression-master.sh -b Release -e fulldiagnostics -p draco -f pr42 &> $HOME/logs/pr42.log &
+ml-fey% $HOME/draco/regression/regression-master.sh -b Debug -e fulldiagnostics -p draco -f pr42 &> $HOME/logs/pr42.log &
 tt-fey% $HOME/draco/regression/regression-master.sh -b Release -p draco -f pr42 &> $HOME/logs/pr42.log &
-ccscs% $HOME/draco/regression/regression-master.sh -b Release -e valgrind -p draco -f pr42 &> $HOME/logs/pr42.valgrind.log &
-ccscs% $HOME/draco/regression/regression-master.sh -b Release -e coverage -p draco -f pr42 &> $HOME/logs/pr42.cov.log &
+ccscs% $HOME/draco/regression/regression-master.sh -b Debug -e valgrind -p draco -f pr42 &> $HOME/logs/pr42.valgrind.log &
+ccscs% $HOME/draco/regression/regression-master.sh -b Debug -e coverage -p draco -f pr42 &> $HOME/logs/pr42.cov.log &
 ```
 
 where `42` should be replaced by the actual pull request identifier. Results will appear on [CDash](https://rtt.lanl.gov/cdash/index.php?project=Draco).
