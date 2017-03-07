@@ -39,13 +39,17 @@
     * Search for other packages: `pacman -Ss fortran` ==> mingw-w64-i686-gcc-fortran   
     * Install 32-bit gfortran: `pacman -S mingw-w64-i686-gcc-fortran`
     * For the next step, you also need `gendef`: `pacman -S mingw-w64-i686-tools`
-* To allow Microsoft MPI to work with mingw32's gfortran, we must convert the `.dll` into a `.a`:
-  - Start a mingw32 shell
-  - `cd /i/work/vendors`
-  - `gendef /c/windows/system32/msmpi.dll` ==> msmpi.def
-  - `dlltool -d msmpi.def -l libmsmpi.a -D msmpi.dll` ==> libmsmpi.a
-  - `cp libmsmpi.a /c/program files/microsoft mpi/bin/.`
-  - `rm msmpi.def`
+* To allow Microsoft MPI to work with mingw32's gfortran requires two extra steps:
+  - We must convert the `.dll` into a `.a`:
+    - Start a mingw32 shell
+    - `cd /i/work/vendors`
+    - `gendef /c/windows/system32/msmpi.dll` ==> msmpi.def
+    - `dlltool -d msmpi.def -l libmsmpi.a -D msmpi.dll` ==> libmsmpi.a
+   - `cp libmsmpi.a /c/program files/microsoft mpi/bin/.`
+   - `rm msmpi.def`
+  - We must modify `mpif.h`
+    - Edit `C:\Program Files (x86)\Microsoft SDKs\MPI\Include\mpif.h`
+    - Replace the single occurrence of `INT_PTR_KIND()` with `8`.
 
 # Setup the developer environment
   * Create `c:\work\vendors\setup.bat` that contains something like this:
