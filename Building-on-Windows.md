@@ -50,6 +50,28 @@
   - We must modify `mpif.h`
     - Edit `C:\Program Files (x86)\Microsoft SDKs\MPI\Include\mpif.h`
     - Replace the single occurrence of `INT_PTR_KIND()` with `8`.
+* CMakeAddFortranSubdirectory issues.
+  - There appears to be an issue with Visual Studio 2017 Community Edition. I posted the following to cmake@cmake.org:
+```
+I use the CMakeAddFortranSubdirectory feature in one of my projects.  This appears to be broken under
+Visual Studio 2017 Community Edition RC because CMake\share\cmake-3.8\Modules\Platform\GNUtoMS_lib.bat.in 
+generates a batch file that contains:
+
+call "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build\vcvars32.bat"
+
+and this batch function changes the current working directory to %USERPROFILE%/Source (unlike earlier 
+versions).  Has anyone else seen this?
+
+I have fixed the issue by replacing the cmake provided GNUtoMS_lib.bat.in with
+
+@echo off
+set CWD=%CD%
+call "@CMAKE_GNUtoMS_BAT@"
+cd /d %CWD%
+lib /machine:"@CMAKE_GNUtoMS_ARCH@" %*
+
+I'm not sure if CMake needs to make this change more permanent or if this is a bug in VS2017.
+```
 
 # Setup the developer environment
   * Create `c:\work\vendors\setup.bat` that contains something like this:
