@@ -76,11 +76,6 @@ Detailed discussion or bullet list.
 * Each pull request must pass a valgrind build, a Toss2 build and a CrayPE build.  Whoever is reviewing the PR must complete these checks are report the results. For example:
 
   * Luna, Snow, Trinitite: `% /usr/projects/jayenne/regress/draco/regression/checkpr.sh -p draco -f pr42`
-  * ccscs7:
-
-```
-ccscs% /scratch/regress/draco/regression/regression-master.sh -b Debug -e valgrind -p draco -f pr42 &> $HOME/logs/pr42.valgrind.log &
-ccscs% /scratch/regress/draco/regression/regression-master.sh -b Debug -e coverage -p draco -f pr42 &> $HOME/logs/pr42.cov.log &
-```
+  * ccscs[27]: `% /scratch/regress/draco/regression/checkpr.sh -p draco -f pr42`
 
 where `42` should be replaced by the actual pull request identifier. Results will appear on [CDash](https://rtt.lanl.gov/cdash/index.php?project=Draco).
