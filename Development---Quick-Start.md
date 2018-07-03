@@ -10,7 +10,7 @@ To clone draco (read only access)
 
 * [cmake-3.9 or later](https://cmake.org/download/) 
   * cmake must be in your PATH
-* A modern C++ compiler (g++, icpc, pgCC, clang++, cl) that supports C++11.
+* A modern C++ compiler (g++, icpc, pgCC, clang++, cl) that supports C++14.
 * A modern Fortran compiler (gfortran, ifort)
 * MPI (openMPI, mpich) that supports version 3.0 (openmpi 1.10 or later)
   * mpirun/mpiexec must be in your PATH
@@ -28,8 +28,13 @@ Only needed for testing:
 * Use a separate build directory
 ```
     $ mkdir build
-    $ cmake ../Draco.git
+    $ [C_FLAGS='-Werror'] cmake ../Draco.git [-Doption=value]
 ```
+
+* Common configure options
+  * `-DCMAKE_BUILD_TYPE=Release|Debug|RelWithDebInfo`
+  * `-DBUILD_TESTING=OFF`
+  * After running cmake once, `ccmake .` will provide summary of configure options.
 
 Optional components:
 
@@ -42,12 +47,24 @@ Optional components:
 
 ## Build:
 ```
-   $ make
+   $ make [-j [N]] [-l N]
 ```
+
+* Common Make targets
+  - all
+  - install
+  - Lib_quadrature       # build a library (and any needed deps)
+  - Exe_draco_info       # build an executable (and any needed deps)
+  - Ut_dsxx_tstSlice_exe # build one unit test (and any needed deps)
+  - help
+  - clean
+  - rebuild_cache
+  - autodoc
+
 
 ## Test:
 ```
-   $ ctest
+   $ ctest [-VV] [-j [N]] [--rerun-failed] [-R regex_test_name] [-L test_label]
 ```
 
 ## Install:
