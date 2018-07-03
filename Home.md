@@ -5,3 +5,4 @@
   * [[Style Guide]] (Required review for pull request approval)
   * [[GitlabCIDeps]]
   * [[Building on Windows]]
+  * [[Setup Developer Environment (Linux)]]
