@@ -11,7 +11,15 @@
   * GitHub extension for Visual Studio
 * [CMake 3.8+](https://cmake.org/download/)
 * [Random123](http://www.deshawresearch.com/downloads/download_random123.cgi/)
-* [GSL](https://customwingsl2015.codeplex.com/)
+* GSL
+  ```
+  > git clone git@github.com:KineticTheory/gsl
+  > cd $build_dir
+  > cmake -G"Visual Studio 15 2017 Win64" -DGSL_INSTALL_MULTI_CONFIG=ON -DBUILD_SHARED_LIBS=ON -DMSVC_RUNTIME_DYNAMIC=ON -DCMAKE_INSTALL_PREFIX=c:\work\vendors64\gsl-2.4 c:\work\gsl
+  > cmake --build . --target gsl --config Release
+  > cmake --build . --target install --config Release
+  ```
+  * Alternate: [GSL](https://customwingsl2015.codeplex.com/)
 * [Microsoft MPI](https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx)
 * [Python 2 for Windows](https://www.python.org/downloads/windows/)
 * Optional tools:
