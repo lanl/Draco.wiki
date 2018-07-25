@@ -8,7 +8,6 @@
 * [Visual Studio 2017 Community Edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx).  Choose the following options:
   * Visual C++
   * Git for Windows
-  * GitHub extension for Visual Studio
 * [CMake 3.8+](https://cmake.org/download/)
 * [Random123](http://www.deshawresearch.com/downloads/download_random123.cgi/)
 * GSL
@@ -21,18 +20,20 @@
   ```
   * Alternate: [GSL](https://customwingsl2015.codeplex.com/)
 * [Microsoft MPI](https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx)
-* [Python 2 for Windows](https://www.python.org/downloads/windows/)
-* Optional tools:
+* [Python 2 for Windows](https://www.python.org/downloads/windows/) - or use the python that ships with VS2017.
+
+## Optional tools
+
   * [TortoiseGit](https://tortoisegit.org/download/)
   * LAPACK
   * Metis
 
 # Recommended Directory Layout
 
-* `c:\work\vendors` - Unzip or install Random123 and GSL here.
+* `c:\work\vendors64` - Unzip or install Random123 and GSL here.
 * `c:\work\draco` - This is the git controlled source directory
-* `C:\work\vs2017\d` - This is the build directory
-* `C:\work\vs2017\install` - This is the install location.
+* `C:\work\vs2017_x64\d` - This is the build directory
+* `C:\work\vs2017_x64\install` - This is the install location.
 
 # Adding Fortran Support
 
