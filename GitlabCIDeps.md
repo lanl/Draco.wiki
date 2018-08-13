@@ -29,4 +29,5 @@ We currently use docker to generate the Ubuntu OS image used for Travis-based CI
    * `docker kill <image-name>`
 
 6. Build an image based on a Dockerfile script found in CWD.
-   `docker build --rm --pull --tag draco-travis-ci:latest .`
+   * `docker build --rm --pull --tag draco-travis-ci:latest .`
+   * Example: https://github.com/lanl/Draco/blob/develop/regression/Dockerfile
