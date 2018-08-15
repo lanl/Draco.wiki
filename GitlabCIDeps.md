@@ -3,8 +3,10 @@
 We currently use docker to generate the Ubuntu OS image used for Travis-based CI testing.  Instructions for creating the docker image are here:
 
 1. Install Docker
+   * [Download the docker installer](https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe)
    * I installed Docker on Windows 10 by following these intructions: https://docs.docker.com/docker-for-windows/?utm_source=docker4win_18.03.1-ce-win65
-   * [Docker download](https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe)
+   * Install as `WIN/r<z#>` user.
+   * Add `WIN/<z#>` to user group `docker_users`.
 
 2. Create an account on dockerhub.com.
 
