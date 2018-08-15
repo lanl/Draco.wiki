@@ -15,7 +15,8 @@ We currently use docker to generate the Ubuntu OS image used for Travis-based CI
 3. Primer/How-to
    * Ref: https://www.techrepublic.com/article/how-to-create-a-docker-image-and-push-it-to-docker-hub/
    * Start a CMD shell
-   * Start with a basic OS image: `docker pull ubuntu:latest`
+   * Start with a basic OS image: `docker pull ubuntu:latest`, or 
+     try the ci image: `docker pull kinetictheory/draco-travis-ci`
    * Use the image for an interactive Linux session: `docker run --name draco-travis-ci -it ubuntu:latest /bin/bash -l`
    * Once the image has been modified, save the changes: `docker commit -m "Installed newer cmake" -a <docker-moniker> docker-travis-ci <docker-moniker>/draco-travis-ci:latest`
    * Now that the changes are queued for upload.  When ready finish uploading to dockerhub.com: 
