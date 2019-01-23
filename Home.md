@@ -6,3 +6,5 @@
   * [[GitlabCIDeps]]
   * [[Building on Windows]]
   * [[Setup Developer Environment (Linux)]]
+* Quick Fixes
+  * [[Check/Fix Code Style Issues]]
