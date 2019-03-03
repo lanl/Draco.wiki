@@ -1,4 +1,4 @@
-Previous: [[Home]] | Next: [[Style Guide]]
+Previous: [[Home]] | Next: [[Installing Third Party Vendors]]
 
 ***
 
@@ -78,5 +78,5 @@ Optional components:
 
 ***
 
-Previous: [[Home]] | Next: [[Style Guide]]
+Previous: [[Home]] | Next: [[Installing Third Party Vendors]]
 
