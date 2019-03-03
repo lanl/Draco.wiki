@@ -12,7 +12,7 @@ To clone draco (read only access)
 
 ## Prerequisites:
 
-* [cmake-3.9 or later](https://cmake.org/download/) 
+* [cmake-3.11 or later](https://cmake.org/download/) 
   * cmake must be in your PATH
 * A modern C++ compiler (g++, icpc, pgCC, clang++, cl) that supports C++14.
 * A modern Fortran compiler (gfortran, ifort)
