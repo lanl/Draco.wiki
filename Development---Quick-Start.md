@@ -1,3 +1,7 @@
+Previous: [[Home]] | Next: [[Style Guide]]
+
+***
+
 # Obtaining the source code
 
 To clone draco (read only access)
@@ -71,3 +75,8 @@ Optional components:
 ```
    $ make install
 ```
+
+***
+
+Previous: [[Home]] | Next: [[Style Guide]]
+
