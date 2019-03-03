@@ -8,7 +8,7 @@
 * [Visual Studio 2017 Community Edition](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx).  Choose the following options:
   * Visual C++
   * Git for Windows
-* [CMake 3.8+](https://cmake.org/download/)
+* [CMake 3.11+](https://cmake.org/download/)
 * [Random123](http://www.deshawresearch.com/downloads/download_random123.cgi/)
 * GSL
   ```
@@ -20,7 +20,7 @@
   ```
   * Alternate: [GSL](https://customwingsl2015.codeplex.com/)
 * [Microsoft MPI](https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx)
-* [Python 2 for Windows](https://www.python.org/downloads/windows/) - or use the python that ships with VS2017.
+* [Python 2 for Windows](https://www.python.org/downloads/windows/) - or use the python3 that ships with VS2017.
 
 ## Optional tools
 
