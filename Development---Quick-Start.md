@@ -39,6 +39,7 @@ Only needed for testing:
   * `-DCMAKE_BUILD_TYPE=Release|Debug|RelWithDebInfo`
   * `-DBUILD_TESTING=OFF`
   * After running cmake once, `ccmake .` will provide summary of configure options.
+  * To disable the MPI requirement, use `-DDRACO_C4=SCALAR`
 
 Optional components:
 
