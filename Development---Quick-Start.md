@@ -6,13 +6,13 @@ Previous: [[Home]] | Next: [[Installing Third Party Vendors]]
 
 To clone draco (read only access)
 
-    $ git clone https://github.com/losalamos/Draco.git
+    $ git clone https://github.com/lanl/Draco.git
 
 # Compiling
 
 ## Prerequisites:
 
-* [cmake-3.11 or later](https://cmake.org/download/) 
+* [cmake-3.17 or later](https://cmake.org/download/) 
   * cmake must be in your PATH
 * A modern C++ compiler (g++, icpc, pgCC, clang++, cl) that supports C++14.
 * A modern Fortran compiler (gfortran, ifort)
@@ -22,11 +22,12 @@ To clone draco (read only access)
   * export RANDOM123_INC_DIR=/some/path/Random123-1.08/include
 * [Gnu Scientific Library](http://www.gnu.org/software/gsl/)
   * gsl-config must be in your PATH
-* python 2/3
+* python 3
+* [Spack](https://github.com/spack/spack) can be used to install these support tools and libraries.
 
-Only needed for testing:
-* [numdiff](https://www.nongnu.org/numdiff)
-  * numdiff must be in your PATH
+* Only needed for testing:
+  * [numdiff](https://www.nongnu.org/numdiff)
+    * numdiff must be in your PATH
 
 ## Configure:
 * Use a separate build directory
@@ -44,11 +45,19 @@ Only needed for testing:
 Optional components:
 
 * Additional libraries will be built if certain features are available in the build environment:
-  * `lapack_wrap` will be built if [LAPACK](http://www.netlib.org/lapack) or equivalent is available.
+  * `lapack_wrap` will be built if [LAPACK](http://www.netlib.org/lapack) or equivalent (MKL, OpenBLAS) is available.
   * `cdi_eospac` will be built if [LANL's libeospac](http://www.lanl.gov/org/padste/adtsc/theoretical/physics-chemistry-materials/sesame-database.php) is available.
+  * `cdi_ndi` will be built if [LANL's ndi](www.lanl.gov) is available.
+  
   * `device` will be built if the CUDA toolkit is available and the build machine has a GPU.
   * `plot2D` will be built if the Grace headers and library are found.
   * `compton` will be built if the CSK libraries are found.
+* Additional features are available if certain features are available in the build environment:
+  * Detailed timers in `diagnostic` are available if _caliper_ is available.
+  * Dynamic processor affinity and MPI_COMM_WORLD are available if _libquo_ is available.
+  * metis
+  * parmetis
+  * lcov can be used to generate coverage reports.
 
 ## Build:
 ```
@@ -65,6 +74,7 @@ Optional components:
   - clean
   - rebuild_cache
   - autodoc
+  - covrep              # Generate a coverage report after code is built and tests are run.
 
 
 ## Test:
