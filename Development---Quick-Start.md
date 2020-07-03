@@ -24,7 +24,6 @@ To clone draco (read only access)
   * gsl-config must be in your PATH
 * python 3
 * [Spack](https://github.com/spack/spack) can be used to install these support tools and libraries.
-
 * Only needed for testing:
   * [numdiff](https://www.nongnu.org/numdiff)
     * numdiff must be in your PATH
@@ -41,6 +40,9 @@ To clone draco (read only access)
   * `-DBUILD_TESTING=OFF`
   * After running cmake once, `ccmake .` will provide summary of configure options.
   * To disable the MPI requirement, use `-DDRACO_C4=SCALAR`
+  * `-DDRACO_DIAGNOSTICS=1` will enable caliper timers.
+  * `-DDRACO_DBC_LEVEL=[0-31]` will enable Design-by-Contract Checks.
+  * `-DDRACO_STATIC_CANALYZER=clang-tidy` (must compile with `CXX,CC = clang`).
 
 Optional components:
 
@@ -58,6 +60,7 @@ Optional components:
   * metis
   * parmetis
   * lcov can be used to generate coverage reports.
+  * ccache, f90cache are supported
 
 ## Build:
 ```
