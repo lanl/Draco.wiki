@@ -43,6 +43,8 @@ To clone draco (read only access)
   * `-DDRACO_DIAGNOSTICS=1` will enable caliper timers.
   * `-DDRACO_DBC_LEVEL=[0-31]` will enable Design-by-Contract Checks.
   * `-DDRACO_STATIC_CANALYZER=clang-tidy` (must compile with `CXX,CC = clang`).
+  * `-DCODE_COVERAGE=ON` will enable gcov/lcov
+    * after configuring with _cmake_, build the code and run your tests, then run `make covrep`.
 
 Optional components:
 
